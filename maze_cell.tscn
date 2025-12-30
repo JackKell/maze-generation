@@ -1,0 +1,39 @@
+[gd_scene load_steps=3 format=3 uid="uid://ffcr1qlqudpy"]
+
+[ext_resource type="PackedScene" uid="uid://cjpofnhtgmywr" path="res://cell.glb" id="1_xjo5b"]
+[ext_resource type="Script" uid="uid://rdouauh8a28h" path="res://maze_cell.gd" id="2_ihxjq"]
+
+[node name="Cell" instance=ExtResource("1_xjo5b")]
+script = ExtResource("2_ihxjq")
+
+[node name="Cube" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.5)
+
+[node name="EastWall" parent="Cube" index="0"]
+unique_name_in_owner = true
+
+[node name="NorthEastWall" parent="Cube" index="1"]
+unique_name_in_owner = true
+
+[node name="NorthWall" parent="Cube" index="2"]
+unique_name_in_owner = true
+
+[node name="NorthWestWall" parent="Cube" index="3"]
+unique_name_in_owner = true
+
+[node name="SouthEastWall" parent="Cube" index="4"]
+unique_name_in_owner = true
+
+[node name="SouthWall" parent="Cube" index="5"]
+unique_name_in_owner = true
+
+[node name="SouthWestWall" parent="Cube" index="6"]
+unique_name_in_owner = true
+
+[node name="WestWall" parent="Cube" index="7"]
+unique_name_in_owner = true
+
+[node name="CoordsLabel3D" type="Label3D" parent="." index="1"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.5, 0.07966232, 0.5)
+text = "(0,0)"

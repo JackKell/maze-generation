@@ -1,0 +1,60 @@
+[gd_scene load_steps=8 format=3 uid="uid://cpustil47wife"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_to4o0"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_y0cv8"]
+sky_material = SubResource("ProceduralSkyMaterial_to4o0")
+
+[sub_resource type="Environment" id="Environment_f0w6q"]
+background_mode = 2
+sky = SubResource("Sky_y0cv8")
+tonemap_mode = 2
+glow_enabled = true
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0
+
+[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_to4o0"]
+width = 512
+height = 512
+
+[sub_resource type="FogMaterial" id="FogMaterial_xfi2j"]
+density = 0.9488
+density_texture = SubResource("NoiseTexture3D_to4o0")
+
+[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_y0cv8"]
+width = 512
+height = 512
+
+[sub_resource type="FogMaterial" id="FogMaterial_f0w6q"]
+density = 0.9488
+albedo = Color(1, 0.55, 0.55, 1)
+height_falloff = 0.44762704
+edge_fade = 0.1681797
+density_texture = SubResource("NoiseTexture3D_y0cv8")
+
+[node name="Node3D" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+light_color = Color(0.98716664, 1, 0.89, 1)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_f0w6q")
+
+[node name="FogVolume" type="FogVolume" parent="."]
+size = Vector3(15.786133, 2, 30.949219)
+material = SubResource("FogMaterial_xfi2j")
+
+[node name="FogVolume2" type="FogVolume" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.0710945, 0)
+size = Vector3(15.786133, 8.086426, 30.949219)
+shape = 2
+material = SubResource("FogMaterial_f0w6q")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.84097624, 9.693195, -3.802926)
+light_energy = 15.358
+omni_range = 5.585089

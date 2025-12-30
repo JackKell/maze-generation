@@ -1,0 +1,148 @@
+[gd_scene load_steps=17 format=3 uid="uid://nfcjps287i7g"]
+
+[ext_resource type="Script" uid="uid://mbqd5qpeqp0g" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="Script" uid="uid://pk57bbc80cpr" path="res://maze_grid.gd" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://ffcr1qlqudpy" path="res://maze_cell.tscn" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://e2a4pujrnrg" path="res://maze_generators/binary_tree_maze_generation.gd" id="4_1bvp3"]
+[ext_resource type="Script" uid="uid://c26xej1k18fl5" path="res://maze_generators/aldous_broder_generator.gd" id="4_272bh"]
+[ext_resource type="PackedScene" uid="uid://dfji6oeesxni0" path="res://group_marker.tscn" id="5_5vw27"]
+[ext_resource type="Script" uid="uid://cs7lva1cpr0c4" path="res://maze_generators/sidewinder_maze_generator.gd" id="5_lquwl"]
+[ext_resource type="Script" uid="uid://n2uv04jr2ff0" path="res://maze_generators/wilsons_maze_generator.gd" id="8_5vw27"]
+[ext_resource type="Script" uid="uid://cdwafohyg877e" path="res://hunt_and_kill_maze_generator.gd" id="9_kek77"]
+[ext_resource type="Script" uid="uid://du6jupw6mvb1t" path="res://recursive_backtracker_maze_generator.gd" id="10_4c57u"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_h2yge"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_1bvp3"]
+sky_material = SubResource("ProceduralSkyMaterial_h2yge")
+
+[sub_resource type="Environment" id="Environment_lquwl"]
+background_mode = 2
+sky = SubResource("Sky_1bvp3")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="TorusMesh" id="TorusMesh_1bvp3"]
+inner_radius = 0.4
+outer_radius = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lquwl"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1bvp3"]
+albedo_color = Color(0.54405516, 0.45029944, 0.8830055, 1)
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_h2yge")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_lquwl")
+
+[node name="MazeGrid" type="Node3D" parent="."]
+script = ExtResource("2_0xm2m")
+MAZE_CELL_SCENE = ExtResource("3_h2yge")
+size = Vector2i(10, 10)
+metadata/_custom_type_script = "uid://pk57bbc80cpr"
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 5, 8, -4)
+
+[node name="AldousBroderMazeGenerator" type="Node3D" parent="." node_paths=PackedStringArray("maze_grid")]
+script = ExtResource("4_272bh")
+maze_grid = NodePath("../MazeGrid")
+
+[node name="BinaryTreeMazeGenerator" type="Node3D" parent="." node_paths=PackedStringArray("maze_grid")]
+script = ExtResource("4_1bvp3")
+maze_grid = NodePath("../MazeGrid")
+
+[node name="CurrentCellTracker" type="Node3D" parent="BinaryTreeMazeGenerator"]
+visible = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BinaryTreeMazeGenerator/CurrentCellTracker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.5)
+mesh = SubResource("TorusMesh_1bvp3")
+skeleton = NodePath("../../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_lquwl")
+
+[node name="ConnectionRing" type="Node3D" parent="BinaryTreeMazeGenerator"]
+visible = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BinaryTreeMazeGenerator/ConnectionRing"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.5)
+mesh = SubResource("TorusMesh_1bvp3")
+skeleton = NodePath("../../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_1bvp3")
+
+[node name="SidewinderMazeGenerator" type="Node3D" parent="." node_paths=PackedStringArray("maze_grid")]
+script = ExtResource("5_lquwl")
+maze_grid = NodePath("../MazeGrid")
+
+[node name="WillisonsMazeGenerator" type="Node3D" parent="." node_paths=PackedStringArray("maze_grid")]
+script = ExtResource("8_5vw27")
+maze_grid = NodePath("../MazeGrid")
+
+[node name="CurrentCellTracker" type="Node3D" parent="WillisonsMazeGenerator"]
+visible = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WillisonsMazeGenerator/CurrentCellTracker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.5)
+mesh = SubResource("TorusMesh_1bvp3")
+skeleton = NodePath("../../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_lquwl")
+
+[node name="RandomWalker" parent="WillisonsMazeGenerator" instance=ExtResource("5_5vw27")]
+visible = false
+
+[node name="HuntAndKill" type="Node3D" parent="." node_paths=PackedStringArray("maze_grid")]
+script = ExtResource("9_kek77")
+maze_grid = NodePath("../MazeGrid")
+
+[node name="RecursiveBacktracker" type="Node3D" parent="." node_paths=PackedStringArray("maze_grid")]
+script = ExtResource("10_4c57u")
+maze_grid = NodePath("../MazeGrid")
+
+[node name="GroupMarker" parent="RecursiveBacktracker" instance=ExtResource("5_5vw27")]
+visible = false
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Buttons" type="VBoxContainer" parent="CanvasLayer"]
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="BinaryTreeButton" type="Button" parent="CanvasLayer/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Binary Tree"
+
+[node name="SideWinderButton" type="Button" parent="CanvasLayer/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Side Winder"
+
+[node name="AldousBroderButton" type="Button" parent="CanvasLayer/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Aldous-Broder"
+
+[node name="WilsonsButton" type="Button" parent="CanvasLayer/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Wilsons"
+
+[node name="HuntAndKillButton" type="Button" parent="CanvasLayer/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Hunt and Kill"
+
+[node name="RecursiveBacktrackerButton" type="Button" parent="CanvasLayer/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Recursive Backtracker"
