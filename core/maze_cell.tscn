@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://ffcr1qlqudpy"]
 
-[ext_resource type="PackedScene" uid="uid://cjpofnhtgmywr" path="res://cell.glb" id="1_xjo5b"]
-[ext_resource type="Script" uid="uid://rdouauh8a28h" path="res://maze_cell.gd" id="2_ihxjq"]
+[ext_resource type="PackedScene" uid="uid://cjpofnhtgmywr" path="res://core/maze_cell.glb" id="1_xjo5b"]
+[ext_resource type="Script" uid="uid://rdouauh8a28h" path="res://core/maze_cell.gd" id="2_ihxjq"]
 
 [node name="Cell" instance=ExtResource("1_xjo5b")]
 script = ExtResource("2_ihxjq")

@@ -1,15 +1,15 @@
 [gd_scene load_steps=17 format=3 uid="uid://nfcjps287i7g"]
 
 [ext_resource type="Script" uid="uid://mbqd5qpeqp0g" path="res://main.gd" id="1_h2yge"]
-[ext_resource type="Script" uid="uid://pk57bbc80cpr" path="res://maze_grid.gd" id="2_0xm2m"]
-[ext_resource type="PackedScene" uid="uid://ffcr1qlqudpy" path="res://maze_cell.tscn" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://pk57bbc80cpr" path="res://core/maze_grid.gd" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://ffcr1qlqudpy" path="res://core/maze_cell.tscn" id="3_h2yge"]
 [ext_resource type="Script" uid="uid://e2a4pujrnrg" path="res://maze_generators/binary_tree_maze_generation.gd" id="4_1bvp3"]
 [ext_resource type="Script" uid="uid://c26xej1k18fl5" path="res://maze_generators/aldous_broder_generator.gd" id="4_272bh"]
-[ext_resource type="PackedScene" uid="uid://dfji6oeesxni0" path="res://group_marker.tscn" id="5_5vw27"]
+[ext_resource type="PackedScene" uid="uid://dfji6oeesxni0" path="res://visualization/group_marker.tscn" id="5_5vw27"]
 [ext_resource type="Script" uid="uid://cs7lva1cpr0c4" path="res://maze_generators/sidewinder_maze_generator.gd" id="5_lquwl"]
 [ext_resource type="Script" uid="uid://n2uv04jr2ff0" path="res://maze_generators/wilsons_maze_generator.gd" id="8_5vw27"]
-[ext_resource type="Script" uid="uid://cdwafohyg877e" path="res://hunt_and_kill_maze_generator.gd" id="9_kek77"]
-[ext_resource type="Script" uid="uid://du6jupw6mvb1t" path="res://recursive_backtracker_maze_generator.gd" id="10_4c57u"]
+[ext_resource type="Script" uid="uid://cdwafohyg877e" path="res://maze_generators/hunt_and_kill_maze_generator.gd" id="9_kek77"]
+[ext_resource type="Script" uid="uid://du6jupw6mvb1t" path="res://maze_generators/recursive_backtracker_maze_generator.gd" id="10_4c57u"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_h2yge"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)

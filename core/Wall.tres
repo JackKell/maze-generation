@@ -3,4 +3,4 @@
 [resource]
 resource_name = "Wall"
 cull_mode = 2
-albedo_color = Color(0.103743516, 0.10374353, 0.103743516, 1)
+albedo_color = Color(0.04755766, 0.047557645, 0.047557645, 1)

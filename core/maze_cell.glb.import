@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cjpofnhtgmywr"
-path="res://.godot/imported/cell.glb-7b79dc3fe8d39ea18fe227e5576501e1.scn"
+path="res://.godot/imported/maze_cell.glb-ac3f4297a03e58dae8f455d27582a8e1.scn"
 
 [deps]
 
-source_file="res://cell.glb"
-dest_files=["res://.godot/imported/cell.glb-7b79dc3fe8d39ea18fe227e5576501e1.scn"]
+source_file="res://core/maze_cell.glb"
+dest_files=["res://.godot/imported/maze_cell.glb-ac3f4297a03e58dae8f455d27582a8e1.scn"]
 
 [params]
 
@@ -37,6 +37,19 @@ import_script/path=""
 materials/extract=1
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"Floor": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://core/Floor.tres",
+"use_external/path": "uid://dkf65t4u5ps6s"
+},
+"Wall": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://core/Wall.tres",
+"use_external/path": "uid://dqwe4iq2v87jb"
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
